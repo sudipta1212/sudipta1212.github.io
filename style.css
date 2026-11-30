@@ -3958,3 +3958,292 @@ a i {
         padding: 18px;
     }
 }
+
+/* =========================================
+   PREMIUM NAVBAR REDESIGN
+   ========================================= */
+
+header {
+    background: rgba(8, 13, 25, 0.94) !important;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+header .navbar {
+    width: 96% !important;
+    max-width: 1600px !important;
+    margin: auto !important;
+    min-height: 78px;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 22px !important;
+    padding: 12px 0 !important;
+}
+
+.navbar .logo {
+    flex-shrink: 0;
+    font-size: 30px !important;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-wrap: nowrap !important;
+    gap: clamp(10px, 1.2vw, 22px) !important;
+    list-style: none;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.nav-links li {
+    flex-shrink: 0 !important;
+}
+
+.nav-links a {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    font-size: clamp(12px, 0.9vw, 15px) !important;
+    font-weight: 500 !important;
+    color: #cbd5e1 !important;
+    padding: 8px 2px !important;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active-nav {
+    color: #38bdf8 !important;
+}
+
+.nav-links .nav-doc-btn {
+    color: #38bdf8 !important;
+    font-weight: 700 !important;
+}
+
+.nav-links .nav-doc-btn i {
+    margin-right: 6px;
+}
+
+.nav-right-actions {
+    flex-shrink: 0;
+    gap: 8px !important;
+}
+
+.sound-toggle-btn,
+.theme-toggle-btn {
+    width: 38px !important;
+    height: 38px !important;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   HERO SECTION REFINEMENT
+   ========================================= */
+
+.hero {
+    min-height: 100vh;
+    padding-top: 110px !important;
+    padding-bottom: 60px !important;
+    display: flex;
+    align-items: center;
+}
+
+.hero-wrapper {
+    width: 96% !important;
+    max-width: 1400px !important;
+    margin: auto !important;
+    display: grid !important;
+    grid-template-columns: 1.1fr 0.9fr !important;
+    align-items: center !important;
+    gap: 50px !important;
+}
+
+.hero-text {
+    max-width: 750px;
+}
+
+.hero-text .intro {
+    font-size: 15px;
+    letter-spacing: 5px;
+    color: #38bdf8;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 {
+    font-size: clamp(48px, 5.5vw, 82px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -3px;
+    margin-bottom: 18px !important;
+}
+
+.hero-text h1 span {
+    color: #38bdf8;
+}
+
+.hero-text h2 {
+    font-size: clamp(20px, 2vw, 30px) !important;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin-bottom: 20px !important;
+}
+
+.hero-description {
+    max-width: 620px;
+    font-size: 17px !important;
+    line-height: 1.8;
+    color: #94a3b8;
+}
+
+.nuclear-badge {
+    max-width: 100%;
+    flex-wrap: wrap;
+    font-size: 14px !important;
+}
+
+.hero-buttons {
+    margin-top: 30px !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-buttons .btn {
+    padding: 13px 25px;
+    border-radius: 10px;
+}
+
+/* Hero Image */
+
+.hero-image {
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-image img {
+    width: min(100%, 480px) !important;
+    max-width: 480px !important;
+    height: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.image-circle {
+    width: min(80vw, 430px) !important;
+    height: min(80vw, 430px) !important;
+    max-width: 430px;
+    max-height: 430px;
+    background: radial-gradient(
+        circle,
+        rgba(56, 189, 248, 0.20),
+        rgba(56, 189, 248, 0.03)
+    ) !important;
+    box-shadow: 0 0 80px rgba(56, 189, 248, 0.12) !important;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+   ========================================= */
+
+@media (max-width: 1200px) {
+
+    header .navbar {
+        width: 94% !important;
+    }
+
+    .nav-links {
+        gap: 10px !important;
+    }
+
+    .nav-links a {
+        font-size: 12px !important;
+    }
+
+}
+
+/* =========================================
+   SMALL SCREEN / MOBILE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    header .navbar {
+        min-height: 70px;
+    }
+
+    .nav-links {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex !important;
+    }
+
+    .hero {
+        padding-top: 110px !important;
+        min-height: auto !important;
+    }
+
+    .hero-wrapper {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        gap: 35px !important;
+    }
+
+    .hero-text {
+        text-align: center !important;
+        margin: auto;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-width: 350px !important;
+    }
+
+    .image-circle {
+        width: 300px !important;
+        height: 300px !important;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero-text h1 {
+        font-size: 46px !important;
+        letter-spacing: -2px;
+    }
+
+    .hero-text h2 {
+        font-size: 20px !important;
+    }
+
+    .hero-description {
+        font-size: 15px !important;
+    }
+
+    .nuclear-badge {
+        font-size: 12px !important;
+        padding: 8px 12px !important;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
