@@ -4247,21 +4247,118 @@ header .navbar {
         width: 100%;
     }
 }
+
 /* =========================================
-   COMPLETE LIGHT MODE COLOR FIX
+   BEST LIGHT MODE PALETTE (COOL SKY & ICE-SLATE)
    ========================================= */
+
+[data-theme="light"] body {
+    background-color: #f4f8fc !important;
+    color: #0f172a !important;
+}
+
+/* Alternating soft sky-slate section shades */
+[data-theme="light"] #home,
+[data-theme="light"] #skills,
+[data-theme="light"] #education,
+[data-theme="light"] #activities,
+[data-theme="light"] #certifications {
+    background: #f4f8fc !important;
+}
+
 [data-theme="light"] #about,
-[data-theme="light"] #awards,
-[data-theme="light"] #certifications,
+[data-theme="light"] #projects,
 [data-theme="light"] #industrial-attachment,
+[data-theme="light"] #awards,
+[data-theme="light"] #contact,
 [data-theme="light"] footer {
-    background: #f8fafc !important;
+    background: #e8f1fa !important;
+}
+
+/* Header & Stats */
+[data-theme="light"] header {
+    background: rgba(244, 248, 252, 0.95) !important;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.16) !important;
+}
+
+[data-theme="light"] .logo,
+[data-theme="light"] .section-title,
+[data-theme="light"] .section-title span,
+[data-theme="light"] .awards-title,
+[data-theme="light"] .stat-box h3 {
+    color: #0284c7 !important;
+}
+
+[data-theme="light"] .nav-links a {
+    color: #1e293b !important;
+}
+
+[data-theme="light"] .nav-links a:hover,
+[data-theme="light"] .nav-links a.active-nav {
+    color: #0284c7 !important;
 }
 
 [data-theme="light"] .stats-counter-banner {
+    background: linear-gradient(145deg, #ffffff, #edf5fc) !important;
+    border-top: 1px solid rgba(2, 132, 199, 0.18) !important;
+    border-bottom: 1px solid rgba(2, 132, 199, 0.18) !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+[data-theme="light"] .stat-box {
     background: #ffffff !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06) !important;
+    border-color: rgba(2, 132, 199, 0.14) !important;
+}
+
+/* Cards & Modals */
+[data-theme="light"] .smart-skill-card,
+[data-theme="light"] .thesis-split-wrapper,
+[data-theme="light"] #publications > div,
+[data-theme="light"] .project-card,
+[data-theme="light"] .education-card,
+[data-theme="light"] .industrial-card,
+[data-theme="light"] .industrial-report-link,
+[data-theme="light"] .bsc-tour-report-card,
+[data-theme="light"] .leadership-card,
+[data-theme="light"] .award-card,
+[data-theme="light"] .cert-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .modal-content,
+[data-theme="light"] .cert-modal-box,
+[data-theme="light"] .modal-card,
+[data-theme="light"] .ai-chat-box,
+[data-theme="light"] .case-study-window {
+    background: linear-gradient(145deg, #ffffff, #f8fbff) !important;
+    border: 1px solid rgba(2, 132, 199, 0.18) !important;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06) !important;
+}
+
+[data-theme="light"] .interest-card {
+    background: #dbeafe !important;
+}
+
+[data-theme="light"] .interest-card::after {
+    background: linear-gradient(145deg, #ffffff, #f8fbff) !important;
+}
+
+/* Typography Contrast */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] .interest-heading,
+[data-theme="light"] .leadership-header h3,
+[data-theme="light"] .cert-info h3,
+[data-theme="light"] .contact-value,
+[data-theme="light"] .industrial-info h3,
+[data-theme="light"] .report-link-info h4,
+[data-theme="light"] .bsc-tour-report-text h3,
+[data-theme="light"] .cert-modal-box h3,
+[data-theme="light"] .ai-chat-header h4 {
+    color: #0f172a !important;
+}
+
+[data-theme="light"] .hero-text h1 span {
+    color: #0284c7 !important;
 }
 
 [data-theme="light"] .hero-text h2,
@@ -4270,14 +4367,12 @@ header .navbar {
 [data-theme="light"] .leadership-details strong,
 [data-theme="light"] .cert-count-badge,
 [data-theme="light"] .industrial-detail-item strong,
-[data-theme="light"] .report-link-info h4,
-[data-theme="light"] .bsc-tour-report-text h3,
-[data-theme="light"] .cs-title,
-[data-theme="light"] .cs-section h2,
-[data-theme="light"] .cs-section li {
+[data-theme="light"] #publications h3,
+[data-theme="light"] #publications p {
     color: #1e293b !important;
 }
 
+[data-theme="light"] p,
 [data-theme="light"] .hero-description,
 [data-theme="light"] .about-text-content p,
 [data-theme="light"] .skills-subtitle,
@@ -4299,67 +4394,39 @@ header .navbar {
 [data-theme="light"] .industrial-detail-item span,
 [data-theme="light"] .bsc-tour-report-text p,
 [data-theme="light"] .stat-box p,
-[data-theme="light"] .cs-subtitle,
-[data-theme="light"] .cs-section p,
 [data-theme="light"] footer p {
     color: #475569 !important;
 }
 
+/* Badges, Tags & Inputs */
 [data-theme="light"] .nuclear-badge,
 [data-theme="light"] .skill-tags span,
-[data-theme="light"] .thesis-split-wrapper,
-[data-theme="light"] .industrial-card,
-[data-theme="light"] .industrial-report-link,
-[data-theme="light"] .bsc-tour-report-card,
-[data-theme="light"] .cert-search-box input,
-[data-theme="light"] .cert-year-filter select,
+[data-theme="light"] .edu-badge,
+[data-theme="light"] .cert-badge,
+[data-theme="light"] .industrial-badge,
+[data-theme="light"] .contact-badge,
 [data-theme="light"] .filter-btn,
 [data-theme="light"] .proj-filter-btn,
-[data-theme="light"] .modal-content,
-[data-theme="light"] .cert-modal-box,
-[data-theme="light"] .modal-card,
-[data-theme="light"] .ai-chat-box,
-[data-theme="light"] .case-study-window,
-[data-theme="light"] .cs-tech-card {
-    background: #ffffff !important;
-    color: #1e293b !important;
-    border-color: rgba(15, 23, 42, 0.14) !important;
+[data-theme="light"] .cert-search-box input,
+[data-theme="light"] .cert-year-filter select,
+[data-theme="light"] #publications div[style*="background: rgba(15, 23, 42"] {
+    background: #e0f2fe !important;
+    color: #0369a1 !important;
+    border-color: rgba(2, 132, 199, 0.25) !important;
 }
 
-[data-theme="light"] .interest-card::after {
-    background: #ffffff !important;
-}
-
-[data-theme="light"] .interest-heading,
-[data-theme="light"] .leadership-header h3,
-[data-theme="light"] .cert-info h3,
-[data-theme="light"] .contact-value,
-[data-theme="light"] .industrial-info h3,
-[data-theme="light"] .cert-modal-box h3,
-[data-theme="light"] .ai-chat-header h4 {
-    color: #0f172a !important;
+[data-theme="light"] .filter-btn.active,
+[data-theme="light"] .proj-filter-btn.active {
+    background: #0284c7 !important;
+    color: #ffffff !important;
 }
 
 [data-theme="light"] .ai-chat-messages {
-    background: #f1f5f9 !important;
+    background: #edf5fc !important;
 }
 
 [data-theme="light"] .ai-msg.bot {
-    background: #e2e8f0 !important;
-    color: #0f172a !important;
-}
-
-[data-theme="light"] #publications > div {
     background: #ffffff !important;
-    border-color: rgba(15, 23, 42, 0.14) !important;
-}
-
-[data-theme="light"] #publications h3,
-[data-theme="light"] #publications p,
-[data-theme="light"] #publications div[style*="background: rgba(15, 23, 42"] {
-    color: #1e293b !important;
-}
-
-[data-theme="light"] #publications div[style*="background: rgba(15, 23, 42"] {
-    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid rgba(2, 132, 199, 0.18) !important;
 }
