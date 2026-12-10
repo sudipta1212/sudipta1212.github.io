@@ -4519,3 +4519,51 @@ h1, h2, h3, h4, p, span, a, strong {
         transition-duration: 0.01ms !important;
     }
 }
+/* =========================================
+   SUBTLE DOT-GRID & RADIAL GLOW BACKGROUND
+   ========================================= */
+
+/* Hero Section: Soft radial sky-blue glow + faint dot-grid */
+.hero {
+    position: relative;
+    background-color: #0b1120;
+    background-image:
+        radial-gradient(circle at 75% 30%, rgba(56, 189, 248, 0.16), transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.10), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Keep hero content cleanly above background layers */
+.hero > .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Subtle dot-grid accent for content sections */
+#skills,
+#projects,
+#education,
+#activities {
+    position: relative;
+    background-image: radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+/* Light Mode: Soft sky radial glow + subtle slate dots */
+[data-theme="light"] .hero {
+    background-color: #f4f8fc !important;
+    background-image:
+        radial-gradient(circle at 75% 30%, rgba(2, 132, 199, 0.13), transparent 48%),
+        radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.10), transparent 45%),
+        radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 100% 100%, 26px 26px !important;
+}
+
+[data-theme="light"] #skills,
+[data-theme="light"] #projects,
+[data-theme="light"] #education,
+[data-theme="light"] #activities {
+    background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px) !important;
+    background-size: 28px 28px !important;
+}
