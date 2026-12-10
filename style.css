@@ -4619,3 +4619,183 @@ h1, h2, h3, h4, p, span, a, strong {
         transparent 70%
     );
 }
+/* =========================================
+   ANY-COLOR ACCENT PICKER POPOVER
+   ========================================= */
+:root {
+    --accent-color: #38bdf8;
+    --accent-ink: #0b1120;
+}
+
+.color-picker-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.accent-picker-btn i {
+    color: var(--accent-color) !important;
+}
+
+.accent-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #0f172a;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+}
+
+.accent-popover.open {
+    display: block;
+    animation: popoverFade 0.18s ease-out;
+}
+
+[data-theme="light"] .accent-popover {
+    background: #ffffff;
+    border-color: rgba(15, 23, 42, 0.14);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes popoverFade {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.accent-popover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+}
+
+[data-theme="light"] .accent-popover-header {
+    color: #0f172a;
+}
+
+.accent-reset-btn {
+    background: transparent;
+    border: none;
+    color: var(--accent-color);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.accent-reset-btn:hover {
+    background: rgba(148, 163, 184, 0.14);
+}
+
+.accent-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.color-swatch {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.12);
+}
+
+.color-swatch.active {
+    border-color: #ffffff;
+    transform: scale(1.12);
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+[data-theme="light"] .color-swatch.active {
+    border-color: #0f172a;
+}
+
+.custom-color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 12px;
+    font-weight: 600;
+    color: #cbd5e1;
+    cursor: pointer;
+}
+
+[data-theme="light"] .custom-color-row {
+    color: #334155;
+}
+
+.custom-color-row input[type="color"] {
+    width: 34px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Apply dynamic accent color across portfolio */
+.logo,
+.section-title,
+.section-title span,
+.awards-title,
+.intro,
+.hero-text h1 span,
+.stat-box h3,
+.skill-icon,
+.project-card h3,
+.edu-badge,
+.leadership-header span,
+.cert-badge,
+.industrial-badge,
+.contact-badge,
+.nav-links a:hover,
+.nav-links a.active-nav,
+.nav-links .nav-doc-btn,
+.thesis-left-details .project-type,
+.thesis-video-box .video-label {
+    color: var(--accent-color) !important;
+}
+
+.btn,
+.filter-btn.active,
+.proj-filter-btn.active,
+.status-dot,
+.scroll-top-btn,
+.ai-chat-toggle-btn,
+.report-link-button,
+.bsc-tour-view-btn {
+    background: var(--accent-color) !important;
+    color: var(--accent-ink) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.btn-outline,
+.btn-thesis-modal {
+    background: transparent !important;
+    color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+.btn-outline:hover,
+.btn-thesis-modal:hover {
+    background: var(--accent-color) !important;
+    color: var(--accent-ink) !important;
+}
