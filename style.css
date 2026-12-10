@@ -4799,3 +4799,54 @@ h1, h2, h3, h4, p, span, a, strong {
     background: var(--accent-color) !important;
     color: var(--accent-ink) !important;
 }
+/* Force dynamic --accent-color across both dark & light themes */
+body .logo,
+body .section-title,
+body .section-title span,
+body .awards-title,
+body .intro,
+body .hero-text h1 span,
+body .stat-box h3,
+body .skill-icon,
+body .project-card h3,
+body .edu-badge,
+body .leadership-header span,
+body .cert-badge,
+body .industrial-badge,
+body .contact-badge,
+body .nav-links a:hover,
+body .nav-links a.active-nav,
+body .nav-links .nav-doc-btn,
+body .thesis-left-details .project-type,
+body .thesis-video-box .video-label,
+body .report-meta i,
+body .industrial-detail-item > i,
+body .industrial-icon {
+    color: var(--accent-color) !important;
+}
+
+body .btn,
+body .filter-btn.active,
+body .proj-filter-btn.active,
+body .status-dot,
+body .scroll-top-btn,
+body .ai-chat-toggle-btn,
+body .report-link-button,
+body .bsc-tour-view-btn {
+    background: var(--accent-color) !important;
+    color: var(--accent-ink) !important;
+    border-color: var(--accent-color) !important;
+}
+
+body .btn-outline,
+body .btn-thesis-modal {
+    background: transparent !important;
+    color: var(--accent-color) !important;
+    border-color: var(--accent-color) !important;
+}
+
+body .btn-outline:hover,
+body .btn-thesis-modal:hover {
+    background: var(--accent-color) !important;
+    color: var(--accent-ink) !important;
+}
