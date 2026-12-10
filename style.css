@@ -4567,3 +4567,55 @@ h1, h2, h3, h4, p, span, a, strong {
     background-image: radial-gradient(rgba(2, 132, 199, 0.08) 1px, transparent 1px) !important;
     background-size: 28px 28px !important;
 }
+/* =========================================
+   INTERACTIVE CURSOR SPOTLIGHT GLOW ON CARDS
+   ========================================= */
+.smart-skill-card,
+.project-card,
+.education-card,
+.award-card,
+.leadership-card,
+.cert-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.smart-skill-card::after,
+.project-card::after,
+.education-card::after,
+.leadership-card::after,
+.cert-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.14),
+        transparent 70%
+    );
+    z-index: 1;
+}
+
+.smart-skill-card:hover::after,
+.project-card:hover::after,
+.education-card:hover::after,
+.leadership-card:hover::after,
+.cert-card:hover::after {
+    opacity: 1;
+}
+
+/* Light Mode Spotlight Tint */
+[data-theme="light"] .smart-skill-card::after,
+[data-theme="light"] .project-card::after,
+[data-theme="light"] .education-card::after,
+[data-theme="light"] .leadership-card::after,
+[data-theme="light"] .cert-card::after {
+    background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(2, 132, 199, 0.11),
+        transparent 70%
+    );
+}
