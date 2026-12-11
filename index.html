@@ -311,6 +311,27 @@ input, textarea, contact-value, case-study-body, .resume-paper {
 <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
 <i class="fas fa-moon" id="themeIcon"></i>
 </button>
+  <div class="color-picker-wrapper" id="accentPickerWrapper">
+  <button id="accentPickerBtn" class="sound-toggle-btn accent-picker-btn" type="button" aria-label="Pick Accent Color" aria-expanded="false" onclick="toggleAccentPopover(event)">
+    <i class="fas fa-palette"></i>
+  </button>
+  <div id="accentPopover" class="accent-popover">
+    <div class="accent-popover-header">
+      <span>Accent Color</span>
+      <button type="button" class="accent-reset-btn">Reset</button>
+    </div>
+    <div class="accent-swatches">
+      <button type="button" class="color-swatch" data-color="#38bdf8" style="background:#38bdf8;"></button>
+      <button type="button" class="color-swatch" data-color="#22c55e" style="background:#22c55e;"></button>
+      <button type="button" class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;"></button>
+      <button type="button" class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></button>
+    </div>
+    <label class="custom-color-row">
+      <span>Custom</span>
+      <input type="color" id="customAccentInput" value="#38bdf8">
+    </label>
+  </div>
+</div>
 <!-- Mobile Menu Button -->
 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
 <i class="fas fa-bars"></i>
@@ -2316,7 +2337,24 @@ function toggleAccentPopover(event) {
 function initAccentPicker() {
   const saved = localStorage.getItem("sudipta_custom_accent") || "#38bdf8";
   applyCustomAccent(saved);
+document.querySelectorAll(".color-swatch").forEach((swatch) => {
+    swatch.addEventListener("click", () => {
+      const hex = swatch.getAttribute("data-color");
+      applyCustomAccent(hex);
+    });
+  });
 
+  const colorInput = document.getElementById("customAccentInput");
+  if (colorInput) {
+    colorInput.addEventListener("input", (e) => {
+      applyCustomAccent(e.target.value);
+    });
+  }
+
+  const resetBtn = document.querySelector(".accent-reset-btn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", resetAccentColor);
+  }
   document.addEventListener("click", (e) => {
     const wrapper = document.getElementById("accentPickerWrapper");
     const popover = document.getElementById("accentPopover");
