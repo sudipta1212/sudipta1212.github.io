@@ -332,6 +332,28 @@ input, textarea, contact-value, case-study-body, .resume-paper {
     </label>
   </div>
 </div>
+  <!-- Multi-Language Translator Switcher -->
+<div class="lang-switcher-wrapper" id="langSwitcherWrapper">
+  <button
+    type="button"
+    class="sound-toggle-btn lang-toggle-btn"
+    id="langToggleBtn"
+    title="Translate Portfolio (All Languages)"
+    aria-label="Translate Portfolio"
+    aria-expanded="false"
+    onclick="toggleLangPopover(event)"
+  >
+    <i class="fas fa-language"></i>
+  </button>
+
+  <div class="lang-popover" id="langPopover" role="dialog" aria-label="Select Language">
+    <div class="lang-popover-header">
+      <span><i class="fas fa-globe"></i> Select Language</span>
+      <button type="button" class="accent-reset-btn" onclick="resetPortfolioLanguage()">English</button>
+    </div>
+    <div id="google_translate_element"></div>
+  </div>
+</div>
 <!-- Mobile Menu Button -->
 <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
 <i class="fas fa-bars"></i>
@@ -2777,5 +2799,48 @@ spotlightCards.forEach((card) => {
   });
 });
 </script>
+  <!-- Google Translate All-Languages Engine -->
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement(
+    {
+      pageLanguage: "en",
+      autoDisplay: false
+    },
+    "google_translate_element"
+  );
+}
+
+function toggleLangPopover(event) {
+  if (event) event.stopPropagation();
+  const popover = document.getElementById("langPopover");
+  const btn = document.getElementById("langToggleBtn");
+  if (!popover) return;
+  const willOpen = !popover.classList.contains("open");
+  popover.classList.toggle("open", willOpen);
+  if (btn) btn.setAttribute("aria-expanded", String(willOpen));
+}
+
+function resetPortfolioLanguage() {
+  const select = document.querySelector("select.goog-te-combo");
+  if (select) {
+    select.value = "en";
+    select.dispatchEvent(new Event("change"));
+  }
+  document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+  location.reload();
+}
+
+document.addEventListener("click", (e) => {
+  const wrapper = document.getElementById("langSwitcherWrapper");
+  const popover = document.getElementById("langPopover");
+  if (wrapper && popover && !wrapper.contains(e.target)) {
+    popover.classList.remove("open");
+    const btn = document.getElementById("langToggleBtn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+});
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
