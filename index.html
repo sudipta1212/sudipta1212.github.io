@@ -2842,5 +2842,80 @@ document.addEventListener("click", (e) => {
 });
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+/* =========================================
+   SCROLL REVEAL ENGINE
+   ========================================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const revealSelectors = [
+        ".section-title",
+        ".about-wrapper",
+        ".smart-skill-card",
+        ".thesis-split-wrapper",
+        ".conference-paper-wrapper",
+        ".project-card",
+        ".education-card",
+        ".stat-box"
+    ];
+
+    const revealElements = document.querySelectorAll(
+        revealSelectors.join(", ")
+    );
+
+    // Fallback for older browsers
+    if (!("IntersectionObserver" in window)) {
+        revealElements.forEach(element => {
+            element.classList.add("reveal-visible");
+        });
+        return;
+    }
+
+    // Add reveal animation classes
+    revealElements.forEach((element, index) => {
+
+        element.classList.add("reveal-item");
+
+        // Alternate entrance directions for cards
+        if (element.classList.contains("project-card")) {
+            element.classList.add("reveal-zoom");
+        } else if (index % 2 === 0) {
+            element.classList.add("reveal-left");
+        } else {
+            element.classList.add("reveal-right");
+        }
+
+    });
+
+    // Observe elements while scrolling
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("reveal-visible");
+
+                    // Animate only once
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+});
 </body>
 </html>
