@@ -4984,3 +4984,55 @@ body {
     color: #0f172a;
     border-color: rgba(2, 132, 199, 0.3);
 }
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+   Sudipta Das Portfolio
+   ========================================= */
+
+.reveal-item {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-item.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Left to Right Reveal */
+.reveal-left {
+    transform: translateX(-45px);
+}
+
+/* Right to Left Reveal */
+.reveal-right {
+    transform: translateX(45px);
+}
+
+.reveal-left.reveal-visible,
+.reveal-right.reveal-visible {
+    transform: translateX(0);
+}
+
+/* Zoom Reveal */
+.reveal-zoom {
+    transform: scale(0.92);
+}
+
+.reveal-zoom.reveal-visible {
+    transform: scale(1);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
