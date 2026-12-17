@@ -913,6 +913,226 @@ MobileNetV3-Large surpassed heavy transformer alternatives on resource-constrain
 </div>
 </section>
   
+<!-- ===== PREMIUM CAREER TIMELINE ===== -->
+
+<section id="career-timeline" class="career-timeline-section">
+
+    <div class="career-timeline-container">
+
+        <!-- Section Heading -->
+        <div class="career-timeline-heading">
+            <span class="career-overline">
+                <i class="fas fa-route"></i> MY JOURNEY
+            </span>
+
+            <h2>Academic & <span>Career Journey</span></h2>
+
+            <p>
+                My journey of learning, engineering, research
+                and professional development.
+            </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="career-timeline">
+
+            <!-- SSC -->
+            <div class="career-timeline-item">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-school"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">2019</span>
+
+                    <h3>Secondary School Certificate</h3>
+
+                    <h4>Railway Public High School</h4>
+
+                    <p>
+                        Chittagong, Bangladesh
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-graduation-cap"></i>
+                        SSC
+                    </div>
+
+                    <div class="career-result">
+                        GPA <strong>4.28 / 5.00</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- HSC -->
+            <div class="career-timeline-item">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-book-open"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">2021</span>
+
+                    <h3>Higher Secondary Certificate</h3>
+
+                    <h4>Kazem Ali High School and College</h4>
+
+                    <p>
+                        Chittagong, Bangladesh
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-graduation-cap"></i>
+                        HSC
+                    </div>
+
+                    <div class="career-result">
+                        GPA <strong>4.25 / 5.00</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BSc -->
+            <div class="career-timeline-item">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-bolt"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">2026</span>
+
+                    <h3>B.Sc. in Electrical & Electronic Engineering</h3>
+
+                    <h4>Premier University</h4>
+
+                    <p>
+                        Chittagong, Bangladesh
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-award"></i>
+                        Undergraduate Degree
+                    </div>
+
+                    <div class="career-result">
+                        CGPA <strong>3.27 / 4.00</strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Internship -->
+            <div class="career-timeline-item">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-industry"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">2025</span>
+
+                    <h3>Industrial Internship</h3>
+
+                    <h4>Sena Kalyan Electric Industries</h4>
+
+                    <p>
+                        Practical exposure to transformer
+                        manufacturing and industrial electrical systems.
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-certificate"></i>
+                        Industrial Experience
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- IEEE Publication -->
+            <div class="career-timeline-item">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">2026</span>
+
+                    <h3>IEEE Research Publication</h3>
+
+                    <h4>ICONEECT 2026</h4>
+
+                    <p>
+                        Co-authored research on lightweight
+                        CNNs and Vision Transformers for
+                        automated diabetic retinopathy grading.
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-microscope"></i>
+                        Accepted & Presented
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MSc -->
+            <div class="career-timeline-item current">
+
+                <div class="career-timeline-dot">
+                    <i class="fas fa-atom"></i>
+                </div>
+
+                <div class="career-timeline-card">
+
+                    <span class="career-year">
+                        2026 – Present
+                    </span>
+
+                    <span class="career-current-badge">
+                        <i class="fas fa-circle"></i> CURRENTLY PURSUING
+                    </span>
+
+                    <h3>M.Sc. in Nuclear Engineering</h3>
+
+                    <h4>Chittagong University of Engineering & Technology (CUET)</h4>
+
+                    <p>
+                        Advancing knowledge in nuclear engineering,
+                        radiation science and energy technologies.
+                    </p>
+
+                    <div class="career-tag">
+                        <i class="fas fa-atom"></i>
+                        Postgraduate Studies
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="career-timeline-footer">
+            <i class="fas fa-rocket"></i>
+            <span>The journey continues...</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===== END PREMIUM CAREER TIMELINE ===== -->
+
 <!-- ===== INDUSTRIAL ATTACHMENT SECTION ===== -->
 <section id="industrial-attachment">
 
@@ -2919,5 +3139,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
   </script>
+  
+<script>
+/* ===== CAREER TIMELINE SCROLL ANIMATION ===== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const timelineItems = document.querySelectorAll(
+        ".career-timeline-item"
+    );
+
+    if (!("IntersectionObserver" in window)) {
+        timelineItems.forEach(item => {
+            item.classList.add("career-visible");
+        });
+        return;
+    }
+
+    const careerObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("career-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    timelineItems.forEach(item => {
+        careerObserver.observe(item);
+    });
+
+});
+
+/* ===== END CAREER TIMELINE ANIMATION ===== */
+</script>
+
 </body>
 </html>
