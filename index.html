@@ -826,6 +826,60 @@ MobileNetV3-Large surpassed heavy transformer alternatives on resource-constrain
 <div class="modal-divider"></div>
 <h4>Project Description</h4>
 <p>Built an automated and energy-efficient street lighting system powered by solar energy using LDR sensors for dusk-to-dawn operation.</p>
+  
+<!-- ===== SOLAR STREET LIGHT VIDEO SECTION ===== -->
+
+<div class="project-video-section">
+
+    <div class="project-video-heading">
+
+        <div class="project-video-title">
+
+            <span class="project-video-icon">
+                <i class="fas fa-play"></i>
+            </span>
+
+            <div>
+                <h3>Project Demonstration</h3>
+                <p>Watch the automated solar street light system in action.</p>
+            </div>
+
+        </div>
+
+        <span class="video-quality-badge">
+            <i class="fas fa-video"></i> VIDEO
+        </span>
+
+    </div>
+
+    <div class="project-video-frame">
+
+        <video
+            class="solar-street-video"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="Automated Solar Power Street Light Project demonstration">
+
+            <source
+                src="Automated%20Solar%20Power%20Street%20Light%20Project.mp4"
+                type="video/mp4">
+
+            Your browser does not support HTML5 video.
+
+        </video>
+
+        <div class="project-video-caption">
+            <i class="fas fa-solar-panel"></i>
+            Automated Solar-Powered Street Light Controller
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== END SOLAR STREET LIGHT VIDEO ===== -->
+
 </div>
 </div>
 <div id="trafficModal" class="project-modal">
@@ -3252,6 +3306,57 @@ document.addEventListener("DOMContentLoaded", function () {
             video.currentTime = 0;
         });
     }
+
+});
+</script>
+<script>
+/* ===== ALL PROJECT VIDEO AUTO STOP ===== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const projectVideos = document.querySelectorAll(
+        ".plc-project-video, .solar-street-video"
+    );
+
+    document.querySelectorAll(".project-modal").forEach(modal => {
+
+        const closeButton = modal.querySelector(".close-modal");
+
+        if (!closeButton) return;
+
+        closeButton.addEventListener("click", function () {
+
+            modal.querySelectorAll("video").forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+        });
+
+    });
+
+    // Stop video if another modal is opened
+    document.querySelectorAll(".project-modal").forEach(modal => {
+
+        const observer = new MutationObserver(() => {
+
+            if (
+                getComputedStyle(modal).display === "none"
+            ) {
+                modal.querySelectorAll("video").forEach(video => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+            }
+
+        });
+
+        observer.observe(modal, {
+            attributes: true,
+            attributeFilter: ["style", "class"]
+        });
+
+    });
 
 });
 </script>
