@@ -836,6 +836,55 @@ MobileNetV3-Large surpassed heavy transformer alternatives on resource-constrain
 <div class="modal-divider"></div>
 <h4>Project Description</h4>
 <p>Designed and programmed an automated traffic management framework using industrial PLC modules.</p>
+  
+<!-- ===== PLC PROJECT VIDEO SECTION ===== -->
+
+<div class="project-video-section">
+
+    <div class="project-video-heading">
+        <div class="project-video-title">
+            <span class="project-video-icon">
+                <i class="fas fa-play"></i>
+            </span>
+
+            <div>
+                <h3>Project Demonstration</h3>
+                <p>Watch the PLC-based traffic light system in action.</p>
+            </div>
+        </div>
+
+        <span class="video-quality-badge">
+            <i class="fas fa-video"></i> VIDEO
+        </span>
+    </div>
+
+    <div class="project-video-frame">
+
+        <video
+            class="plc-project-video"
+            controls
+            playsinline
+            preload="metadata"
+            aria-label="PLC-Based Traffic Light Control System demonstration">
+
+            <source
+                src="Untitled%20design%20(2).mp4"
+                type="video/mp4">
+
+            Your browser does not support HTML5 video.
+        </video>
+
+        <div class="project-video-caption">
+            <i class="fas fa-microchip"></i>
+            PLC-Based Traffic Light Control System
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== END PLC PROJECT VIDEO SECTION ===== -->
+
 </div>
 </div>
 <div id="lineFollowerModal" class="project-modal">
@@ -3186,5 +3235,25 @@ document.addEventListener("DOMContentLoaded", function () {
 /* ===== END CAREER TIMELINE ANIMATION ===== */
 </script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const trafficModal = document.getElementById("trafficModal");
+
+    if (!trafficModal) return;
+
+    const video = trafficModal.querySelector(".plc-project-video");
+
+    const closeButton = trafficModal.querySelector(".close-modal");
+
+    if (closeButton && video) {
+        closeButton.addEventListener("click", function () {
+            video.pause();
+            video.currentTime = 0;
+        });
+    }
+
+});
+</script>
 </body>
 </html>
