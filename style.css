@@ -5863,3 +5863,38 @@ body {
         transition: none;
     }
 }
+
+/* ===== ARDUINO SOLAR TRACKING VIDEO ===== */
+
+.plc-project-video,
+.solar-street-video,
+.solar-tracking-video {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 460px;
+    object-fit: contain !important;
+    object-position: center;
+    background: #000;
+    border-radius: 11px;
+}
+
+/* Premium hover effect */
+
+.solar-tracking-video {
+    transition: box-shadow 0.35s ease;
+}
+
+.solar-tracking-video:hover {
+    box-shadow: 0 0 22px rgba(56,189,248,0.18);
+}
+
+/* Mobile landscape frame */
+
+@media (max-width: 600px) {
+    .solar-tracking-video {
+        aspect-ratio: 16 / 9 !important;
+        max-height: 280px;
+    }
+}
